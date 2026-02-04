@@ -21,6 +21,11 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        try {
+            Class.forName("org.sqlite.JDBC");
+        } catch (ClassNotFoundException e) {
+            System.err.println("SQLite JDBC Driver not found.");
+        }
         showDashboard(stage); // Launch Screen 1
     }
 

@@ -3,12 +3,14 @@ run = "java --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls Ma
 
 entrypoint = "Main.java"
 hidden = ["**/*.class", "javafx-sdk-18.0.2"]
+modules = ["openjdk-17", "java-graalvm22.3"]
 
 [unitTest]
 language = "java"
 
 [nix]
 channel = "stable-22_11"
+packages = ["xorg.libX11", "xorg.libXext", "xorg.libXrender", "xorg.libXtst", "libGL", "alsa-lib", "fontconfig", "freetype", "glib", "pango", "gtk3", "cairo"]
 
 [debugger]
 support = true
@@ -66,9 +68,9 @@ args = "Run JavaFX App"
 name = "Run JavaFX App"
 author = "agent"
 
-[[workflows.workflow.tasks]]
-task = "shell.exec"
-args = "javac --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls Main.java && java -cp . --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls Main"
-
 [workflows.workflow.metadata]
 outputType = "vnc"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "javac --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls Main.java && java -cp .:sqlite-jdbc.jar:slf4j-api.jar:slf4j-simple.jar --module-path javafx-sdk-18.0.2/lib --add-modules javafx.controls -Djava.library.path=javafx-sdk-18.0.2/lib Main"
